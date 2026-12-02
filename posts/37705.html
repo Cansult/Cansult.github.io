@@ -28,7 +28,7 @@
 <meta property="og:description" content="感觉到了的东西, 我们不能立刻理解它, 只有理解了的东西才能更深刻地感觉它">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-10-08T11:27:04.000Z">
-<meta property="article:modified_time" content="2026-11-27T12:40:18.849Z">
+<meta property="article:modified_time" content="2026-12-02T16:36:50.857Z">
 <meta property="article:author" content="Cansult Chen">
 <meta property="article:tag" content="C++">
 <meta property="article:tag" content="架构">
@@ -181,7 +181,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">24</span>
+          <span class="site-state-item-count">27</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
@@ -192,7 +192,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">34</span>
+        <span class="site-state-item-count">36</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -260,7 +260,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-11-27 20:40:18" itemprop="dateModified" datetime="2026-11-27T20:40:18+08:00">2026-11-27</time>
+      <time title="Modified: 2026-12-03 00:36:50" itemprop="dateModified" datetime="2026-12-03T00:36:50+08:00">2026-12-03</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -292,9 +292,9 @@
 <h3 id="依赖关系">依赖关系</h3>
 <p>B xxx A:</p>
 <ul>
-<li><p>Is a:</p></li>
-<li><p>use in the interface: 对外接口中使用了 A</p></li>
-<li><p>use in the implementation: 在实现中使用了 A</p>
+<li>Is a: 继承</li>
+<li>use in the interface: 对外接口中使用了 A</li>
+<li>use in the implementation: 在实现中使用了 A
 <ul>
 <li>Holds: 拥有 A 的指针, 只需要前向声明 A</li>
 <li>Uses: 在函数体中使了 A (的调用 / sizeof / 传递给别的函数), 对 A
@@ -302,13 +302,13 @@
 <li>Has: 成员变量中有 A, 需要知道 A 的布局</li>
 <li>Was: 私有继承 A, 还需要知道 A 的成员函数签名等</li>
 </ul></li>
-<li><p>use in name only: 只使用了 A 的名字, 不关心 A 有什么性质</p></li>
-<li><p>in structure only: 要求 A 满足一些性质</p></li>
+<li>use in name only: 只使用了 A 的名字, 不关心 A 有什么性质</li>
+<li>in structure only: 要求 A 满足一些性质</li>
 </ul>
 <h2 id="一些原则">一些原则?</h2>
 <ul>
-<li>开闭原则: 软件应该对扩展开放, 对修改封闭; 在面对需求变化时尽可能
-靠增加插件而非修改代码 解决</li>
+<li>开闭原则: 软件应该对扩展开放, 对修改封闭;
+在面对需求变化时尽可能靠增加插件而非修改代码来解决</li>
 </ul>
 <h1 id="物理设计">物理设计</h1>
 <h2 id="链接">链接</h2>

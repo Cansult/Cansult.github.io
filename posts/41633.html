@@ -28,7 +28,7 @@
 <meta property="og:description" content="写点高级并发">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-17T11:16:15.000Z">
-<meta property="article:modified_time" content="2026-11-27T12:40:18.849Z">
+<meta property="article:modified_time" content="2026-12-03T13:46:22.504Z">
 <meta property="article:author" content="Cansult Chen">
 <meta property="article:tag" content="C++">
 <meta property="article:tag" content="并发">
@@ -167,7 +167,7 @@
         <div class="post-toc-wrap sidebar-panel">
             <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%90%8C%E6%AD%A5%E6%89%8B%E6%AE%B5"><span class="nav-number">1.</span> <span class="nav-text">同步手段</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9D%A1%E4%BB%B6%E5%8F%98%E9%87%8F"><span class="nav-number">1.1.</span> <span class="nav-text">条件变量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#futex"><span class="nav-number">1.2.</span> <span class="nav-text">futex</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#atomicwait"><span class="nav-number">1.3.</span> <span class="nav-text">atomic::wait</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#promise-future"><span class="nav-number">1.4.</span> <span class="nav-text">promise &amp;
 future</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#packaged_task"><span class="nav-number">1.4.1.</span> <span class="nav-text">packaged_task</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#latch-barrier"><span class="nav-number">1.5.</span> <span class="nav-text">latch &amp;
-barrier</span></a></li></ol></li></ol></div>
+barrier</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E5%BA%8F"><span class="nav-number">2.</span> <span class="nav-text">内存序</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%97%A0%E9%94%81%E7%BC%96%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">无锁编程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%BA%BF%E7%A8%8B%E7%AE%A1%E7%90%86"><span class="nav-number">4.</span> <span class="nav-text">线程管理</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BA%BF%E7%A8%8B%E6%B1%A0"><span class="nav-number">4.1.</span> <span class="nav-text">线程池</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9D%91"><span class="nav-number">5.</span> <span class="nav-text">坑</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="nav-number">5.1.</span> <span class="nav-text">解决方法</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -261,7 +261,7 @@ barrier</span></a></li></ol></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-11-27 20:40:18" itemprop="dateModified" datetime="2026-11-27T20:40:18+08:00">2026-11-27</time>
+      <time title="Modified: 2026-12-03 21:46:22" itemprop="dateModified" datetime="2026-12-03T21:46:22+08:00">2026-12-03</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -285,6 +285,39 @@ barrier</span></a></li></ol></li></ol></div>
     <div class="post-body" itemprop="articleBody"><p>写点高级并发</p>
 <span id="more"></span>
 <h1 id="同步手段">同步手段</h1>
+<p>先下几个经典而混乱的定义</p>
+<blockquote>
+<ul>
+<li>同步: Synchronos, syn 表示同一, chronos 表示时间; 加起来表示
+在同一时间 (同一时空内?), 在时间上保持一致;
+保持一致就意味着在不一致的时候不能执行下一步的命令
+<ul>
+<li>内存序里对同一时空的感触应该比较深, 只有几个同步点的时空是一致的
+<ul>
+<li>或者要我说同步本质是一种联系</li>
+</ul></li>
+<li>不能执行下一步的命令既可以是阻塞 (yield) 的, 也可以是非阻塞 (自旋)
+的</li>
+<li>同步 IO
+<ul>
+<li>IO 指数据进入用户缓冲区</li>
+<li>同步 IO 就代表用户发起 read 和 数据复制进缓冲区的时间是一致的</li>
+<li>返回 EAGAIN 而不阻塞你的运行只是非阻塞, 同步 IO 甚至没有发生</li>
+</ul></li>
+</ul></li>
+<li>异步: 可以不在同一时间
+<ul>
+<li>异步 IO: OS 把数据复制进用户缓冲区的时间和用户发起 read
+的时间解绑</li>
+</ul></li>
+</ul>
+</blockquote>
+<blockquote>
+<ul>
+<li>阻塞: 等待期间无法执行命令, 会被挂起</li>
+<li>非阻塞: 仍拥有执行权</li>
+</ul>
+</blockquote>
 <h2 id="条件变量">条件变量</h2>
 <p>其实机制和 mutex 差不多, 这个的想法是很自然的</p>
 <p>考虑一个朴素的生产消费:</p>
@@ -364,6 +397,74 @@ phase 的所有预期 worker 都 arrive</li>
 <li>阶段结束的回调函数在 phase 未完成计数为 0 时, 下一次
 <code>arrive/wait</code> 调用时执行; 最后一次回调是否执行取决于实现 (…
 男人什么罐头我说)</li>
+</ul></li>
+</ul>
+<h1 id="内存序">内存序</h1>
+<p><a href="https://cansult.github.io/posts/20346.html">传送门</a></p>
+<h1 id="无锁编程">无锁编程</h1>
+<p>各种 <code>compare_exchange</code></p>
+<p>优势:</p>
+<ul>
+<li>强制减小临界区? 防止程序员犯蠢
+<ul>
+<li>避免Lock Convoy</li>
+</ul></li>
+<li>用户内核态切换开销, 线程调度开销</li>
+</ul>
+<h1 id="线程管理">线程管理</h1>
+<h2 id="线程池">线程池</h2>
+<p>感觉也没什么好说的, 光看名字几乎就能想到该用什么库组件了</p>
+<p>类似 GMP 的是不是就是最优解了</p>
+<ul>
+<li>提交任务 <code>packaged_task / lockfree_queue</code></li>
+<li>等待任务完成 <code>future</code></li>
+<li>任务依赖
+<ul>
+<li>可以给用户提供一个 <code>my_yield</code>,
+用户手动判断依赖的任务没完成就 yield</li>
+<li>好像有点糙</li>
+</ul></li>
+<li>任务终止: 抛异常
+<ul>
+<li>给用户提供 <code>interruptible_point</code> 或者 条件变量的 wrapper
+<code>interruptible_wait</code></li>
+<li>或者用 <code>condition_variable_any</code></li>
+</ul></li>
+<li>任务窃取
+<ul>
+<li>需要窃取是因为每个线程都有自己的任务队列
+<ul>
+<li>每个线程都有自己的任务队列是为了避免任务在不同核间切换导致的缓存失效</li>
+</ul></li>
+</ul></li>
+</ul>
+<h1 id="坑">坑</h1>
+<ul>
+<li>阻塞
+<ul>
+<li>死锁</li>
+<li>活锁: 自旋版本的死锁, 不光阻塞还占 cpu</li>
+<li>性能下降</li>
+</ul></li>
+<li>竞争
+<ul>
+<li>数据竞争
+<ul>
+<li>false sharing</li>
+</ul></li>
+<li>生命周期</li>
+</ul></li>
+</ul>
+<h2 id="解决方法">解决方法</h2>
+<ul>
+<li>CR</li>
+<li>测试
+<ul>
+<li>多线程测试太困难了
+<ul>
+<li>提高测试数量</li>
+<li>排列组合组合操作序列</li>
+</ul></li>
 </ul></li>
 </ul>
 

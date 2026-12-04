@@ -20,15 +20,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"cansult.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"atom-one-light","dark":"atom-one-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":"utterances","storage":true,"lazyload":false,"nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":10,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="OI 时代结束了, 没人会故意卡你程序了">
+    <meta name="description" content="OI 时代结束了, 没人会故意卡你程序了 我好像小瞧这本书了, 怎么这么学术">
 <meta property="og:type" content="article">
 <meta property="og:title" content="《超越最坏情况分析》读书笔记 [WIP]">
 <meta property="og:url" content="https://cansult.github.io/posts/20494.html">
 <meta property="og:site_name" content="Cansult&#39;s blog">
-<meta property="og:description" content="OI 时代结束了, 没人会故意卡你程序了">
+<meta property="og:description" content="OI 时代结束了, 没人会故意卡你程序了 我好像小瞧这本书了, 怎么这么学术">
 <meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2024-09-11T11:16:15.000Z">
-<meta property="article:modified_time" content="2026-12-03T13:46:22.504Z">
+<meta property="article:published_time" content="2026-09-10T11:16:15.000Z">
+<meta property="article:modified_time" content="2026-12-04T12:55:16.556Z">
 <meta property="article:author" content="Cansult Chen">
 <meta property="article:tag" content="性能">
 <meta name="twitter:card" content="summary">
@@ -151,7 +151,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           Table of Contents
@@ -164,6 +164,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E6%95%B0%E5%8C%96"><span class="nav-number">1.</span> <span class="nav-text">参数化</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E7%B1%BB"><span class="nav-number">1.1.</span> <span class="nav-text">分类</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BE%8B-1-%E9%A1%B5%E9%9D%A2%E7%BD%AE%E6%8D%A2"><span class="nav-number">1.2.</span> <span class="nav-text">例 1: 页面置换</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%81%E6%98%8E"><span class="nav-number">1.2.1.</span> <span class="nav-text">证明</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#section"><span class="nav-number">1.2.1.1.</span> <span class="nav-text">1</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#section-1"><span class="nav-number">1.2.1.2.</span> <span class="nav-text">2</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#section-2"><span class="nav-number">1.2.1.3.</span> <span class="nav-text">3</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A0%87%E5%87%86%E5%8F%82%E6%95%B0%E5%8C%96"><span class="nav-number">1.3.</span> <span class="nav-text">标准参数化?</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%8B-2-%E9%A1%B6%E7%82%B9%E8%A6%86%E7%9B%96"><span class="nav-number">1.3.1.</span> <span class="nav-text">例 2: 顶点覆盖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%8B-2.a-%E9%A1%B6%E7%82%B9%E7%9D%80%E8%89%B2"><span class="nav-number">1.3.2.</span> <span class="nav-text">例 2.a: 顶点着色</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%8B-2.b-%E5%88%86%E5%9B%A2%E9%97%AE%E9%A2%98"><span class="nav-number">1.3.3.</span> <span class="nav-text">例 2.b: 分团问题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9A%8F%E6%9C%BA%E5%8C%96"><span class="nav-number">1.4.</span> <span class="nav-text">随机化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A2%9C%E8%89%B2%E7%BC%96%E7%A0%81"><span class="nav-number">1.4.1.</span> <span class="nav-text">颜色编码</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -250,14 +251,14 @@
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2024-09-11 19:16:15" itemprop="dateCreated datePublished" datetime="2024-09-11T19:16:15+08:00">2024-09-11</time>
+      <time title="Created: 2026-09-10 19:16:15" itemprop="dateCreated datePublished" datetime="2026-09-10T19:16:15+08:00">2026-09-10</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-03 21:46:22" itemprop="dateModified" datetime="2026-12-03T21:46:22+08:00">2026-12-03</time>
+      <time title="Modified: 2026-12-04 20:55:16" itemprop="dateModified" datetime="2026-12-04T20:55:16+08:00">2026-12-04</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -279,6 +280,7 @@
     
     
     <div class="post-body" itemprop="articleBody"><p>OI 时代结束了, 没人会故意卡你程序了</p>
+<p>我好像小瞧这本书了, 怎么这么学术</p>
 <span id="more"></span>
 <p>性能分析的目标:</p>
 <ul>
@@ -286,7 +288,275 @@
 <li>确定最佳算法</li>
 <li>开发新算法</li>
 </ul>
-<p>参数化: 描述一些约束, 现实世界的输入总会有一些特点的</p>
+<p>最坏情况分析做的不够好</p>
+<h1 id="参数化">参数化</h1>
+<p>输入规模 <span class="math inline">\(n\)</span> 的信息含量太少了</p>
+<p>我们可以描述一些输入的约束, 现实世界的输入总会有一些特点的</p>
+<h2 id="分类">分类</h2>
+<p>对于一些 np hard 问题</p>
+<p>如果有输入的参数 <span class="math inline">\(k\)</span>, 且能找到
+<span class="math inline">\(f, g\)</span> 仅与 <span
+class="math inline">\(k\)</span> 有关而与 <span
+class="math inline">\(n\)</span> 无关, 可以分为:</p>
+<ul>
+<li>固定参数易解 FPT: 复杂度为 <span class="math inline">\(O(f(k) \cdot
+n^c)\)</span></li>
+<li>W 层级: <code>W[i]</code> 层就代表这个问题 从任意输入变量到输出端的
+最长路径上经过的<strong>大门</strong> (可以有无穷多个输入引脚的逻辑门)
+的最大数量 为 <code>i</code></li>
+<li>分层多项式 XP: 复杂度为 <span class="math inline">\(O(f(k) \cdot
+n^{g(k)})\)</span>
+<ul>
+<li>对于每个 <span class="math inline">\(k\)</span> 都是多项式可解</li>
+</ul></li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">+-------------------------------------------------------------------+</span><br><span class="line">| XP: Time O(f(k) * n^g(k))                                         |</span><br><span class="line">|   e.g., k- Pebbling, Games with k steps                           |</span><br><span class="line">|                                                                   |</span><br><span class="line">|   +-----------------------------------------------------------+   |</span><br><span class="line">|   | W[P] / ... / W[2]:                                        |   |</span><br><span class="line">|   |   W[2]-Complete: k-Dominating Set, k-Set Cover            |   |</span><br><span class="line">|   |                                                           |   |</span><br><span class="line">|   |   +---------------------------------------------------+   |   |</span><br><span class="line">|   |   | W[1]:                                             |   |   |</span><br><span class="line">|   |   |   W[1]-Complete: k-Clique, k-Independent Set      |   |   |</span><br><span class="line">|   |   |                                                   |   |   |</span><br><span class="line">|   |   |   +-------------------------------------------+   |   |   |</span><br><span class="line">|   |   |   | FPT: Time O(f(k) * n^c)                   |   |   |   |</span><br><span class="line">|   |   |   |   e.g., k-Vertex Cover, k-Path,           |   |   |   |</span><br><span class="line">|   |   |   |         Treewidth-k Graphs                |   |   |   |</span><br><span class="line">|   |   |   +-------------------------------------------+   |   |   |</span><br><span class="line">|   |   +---------------------------------------------------+   |   |</span><br><span class="line">|   +-----------------------------------------------------------+   |</span><br><span class="line">+-------------------------------------------------------------------+</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><span class="math inline">\(L \subseteq \Sigma^* \times
+\mathbb{N}\)</span>（关于字母表 <span
+class="math inline">\(\Sigma\)</span>）是<strong>固定参数易解</strong>的，如果存在一个算法
+<span
+class="math inline">\(\mathcal{A}\)</span>（称为固定参数算法）、一个可计算的函数
+<span class="math inline">\(f:\mathbb{N}\to\mathbb{N}\)</span>
+，以及一个常数 <span
+class="math inline">\(c\)</span>，它们具有以下性质：给定任意一个 <span
+class="math inline">\((x,k)\in\Sigma^*\times\mathbb{N}\)</span> ，算法
+<span class="math inline">\(\mathcal{A}\)</span> 在 <span
+class="math inline">\(f(k)\cdot |x|^c\)</span> 时间内正确判定是否<span
+class="math inline">\((x,k)\in L\)</span> ，其中 <span
+class="math inline">\(|x|\)</span> 表示输入 <span
+class="math inline">\(x\)</span>
+的长度。包含所有的固定参数易解问题的复杂性类别称为
+<strong>FPT</strong></p>
+</blockquote>
+<blockquote>
+
+</blockquote>
+<h2 id="例-1-页面置换">例 1: 页面置换</h2>
+<p>以 lru 和 fifo 的对比为例</p>
+<p>工作集模型:</p>
+<ul>
+<li><span class="math inline">\(f:\mathbb{N}\to\mathbb{N}\)</span>
+对于输入序列任意长度为 <span class="math inline">\(n\)</span> 的子串,
+不同页面数量最多为 <span class="math inline">\(f(n)\)</span></li>
+</ul>
+<p>称为页面序列 <span class="math inline">\(\sigma\)</span> 遵从 <span
+class="math inline">\(f\)</span></p>
+<p>恒等映射 <span class="math inline">\(f(n) = n\)</span>
+就代表对输入没有任何限制</p>
+<p>不难看出 <span class="math inline">\(f(n + 1) \in \{f(n), f(n) +
+1\}\)</span></p>
+<blockquote>
+<p>近似凹: 若 <span class="math inline">\(m_y = |f^{-1}(y)|\)</span> 随
+<span class="math inline">\(y\)</span> 增加而非递减, 则 <span
+class="math inline">\(f\)</span> 称为近似凹 (也就是函数值越大,
+是这个函数值的自变量数量越多; 越平缓?)</p>
+</blockquote>
+<p>定义 <span class="math inline">\(f^{-1}(y)\)</span> 为 <span
+class="math inline">\(f(x) = y\)</span> 的最小 <span
+class="math inline">\(x\)</span>: 要达到不同页面数量为 <span
+class="math inline">\(y\)</span> 所需要的最小序列长度</p>
+<ul>
+<li><span class="math inline">\(\alpha_f(k) \in [0, 1]\)</span>
+代表输入遵从 <span class="math inline">\(f\)</span>, 缓存大小为 <span
+class="math inline">\(k\)</span> 时的 最优 最坏情况缺页率</li>
+</ul>
+<p>当 <span class="math inline">\(f\)</span> 是近似凹 (符合局部性),
+<span class="math inline">\(k \ge 2\)</span> 时:</p>
+<ol type="1">
+<li>任意置换算法的缺页率都能构造出序列 <span
+class="math inline">\(\sigma\)</span> 使得其缺页率 <span
+class="math inline">\(\ge \alpha_f(k)\)</span>
+(最坏情况缺页率的下界)</li>
+<li>lru 对于任意 <span class="math inline">\(\sigma\)</span> 的缺页率
+<span class="math inline">\(\le \alpha_f(k) + o(1)\)</span>,
+达到理论下界, 说明 LRU 和 <span class="math inline">\(\alpha_f\)</span>
+就是最优的 ( <span class="math inline">\(o(1)\)</span> 是随序列长度趋于
+<span class="math inline">\(0\)</span> 的无穷小量, 不是时间复杂度 )</li>
+<li>存在一些 <span class="math inline">\(\sigma\)</span>, 使得 fifo
+的缺页率 <span class="math inline">\(&gt;&gt; \alpha_f(k)\)</span></li>
+</ol>
+<p>且能直接给出</p>
+<p><span class="math display">\[
+\alpha_f(k) = \frac{k - 1}{f^{-1}(k + 1) - 2}
+\]</span></p>
+<div class="note info"><h3 id="证明">证明</h3>
+<h4 id="section">1</h4>
+<p>对于任意确定性算法 <span class="math inline">\(A\)</span> 和给定的
+<span class="math inline">\(f\)</span> 限制</p>
+<p>由于 <span class="math inline">\(k\)</span> 的缓存大小限制, 对于有
+<span class="math inline">\(k + 1\)</span> 个页面的序列,
+任意时刻都一定有一个页面不在缓存中</p>
+<p>考虑怎么在满足 <span class="math inline">\(f\)</span>
+的前提下构造序列:</p>
+<p>序列分为 k - 1 个块, 第 <span class="math inline">\(j\)</span>
+个块是连续的 <span class="math inline">\(m_{j + 1}\)</span> 个页 <span
+class="math inline">\(p_j\)</span>, <span
+class="math inline">\(p_j\)</span> 是一个进入 块 <span
+class="math inline">\(j\)</span> 时不在缓存中的页</p>
+<p>由于有连续的 <span class="math inline">\(m_{j + 1}\)</span> 个,
+所以后面的 <span class="math inline">\(m_{j + 1} - 1\)</span>
+的部分一定不缺页</p>
+<p>这样构造后, 在序列的任意子串里如果想有 <span
+class="math inline">\(f(n)\)</span> 个不同的页, 就需要 <span
+class="math inline">\(n\)</span> 至少 $ + m_3 + m_4 + … + m_n + 1$</p>
+<p>由于 <span class="math inline">\(f\)</span> 的近似凹, <span
+class="math inline">\(m_y \le m_{y + 1}\)</span>, 所以 <span
+class="math inline">\(n\)</span> 也 <span class="math inline">\(\ge m_1
++ m_2 + ... + m_{n - 1} + 1\)</span></p>
+<p>前面的所有的自变量数量加一 <span class="math inline">\(\sum_{i &lt;
+n} m_i + 1\)</span> 自然就是 <span class="math inline">\(f(x) =
+n\)</span> 的最小 <span class="math inline">\(x\)</span>, 即 <span
+class="math inline">\(f^{-1}(n)\)</span></p>
+<p><span class="math inline">\(n \ge f{-1}(n)\)</span></p>
+<p>任意子串长度比 <span class="math inline">\(f^{-1}(x)\)</span>
+大才可能有 <span class="math inline">\(f(x)\)</span> 个不同的页,
+这个序列是遵从 <span class="math inline">\(f\)</span> 的</p>
+<p>对于这个序列, <span class="math inline">\(k - 1\)</span> 个块会发生
+<span class="math inline">\(k - 1\)</span> 次缺页, 总长度为 <span
+class="math inline">\(m_2 + m_3 + ... + m_k = f^{-1}(k + 1) - 2\)</span>
+(<span class="math inline">\(m_1\)</span> 一定是 <span
+class="math inline">\(1\)</span>)</p>
+<p>所以缺页率为</p>
+<p><span class="math display">\[
+\alpha_f(k) = \frac{k - 1}{f^{-1}(k + 1) - 2}
+\]</span></p>
+<h4 id="section-1">2</h4>
+<p>在任意序列上应用 lru, 有缺页的部分, 有命中的部分</p>
+<ul>
+<li>块: 一个连续的、有 <span class="math inline">\(k - 1\)</span>
+次缺页的子串; 设这个块中第 i 次缺页的位置是 <span
+class="math inline">\(p_i\)</span>, 块的边界就是 <span
+class="math inline">\([p_1, p_k)\)</span></li>
+<li>扩展窗口 <span class="math inline">\(W\)</span>:
+一个块加上他前后的两个页</li>
+</ul>
+<p>向前扩展块, <span class="math inline">\(p_1 - 1\)</span>
+可能是缺页也可能不是</p>
+<p>向后扩展块, 按照定义 <span class="math inline">\(p_k\)</span>
+一定是个缺页</p>
+<ul>
+<li>扩展窗口中一定有 <span class="math inline">\(k + 1\)</span>
+个不同页面; 因为:</li>
+</ul>
+<p><span class="math inline">\(W_1\)</span> 处理结束时, 根据 lru 定义,
+缓存里一定有 <span class="math inline">\(W_1\)</span>, 考虑剩下的 <span
+class="math inline">\(W\)</span> 中的 <span
+class="math inline">\(k\)</span> 次缺页的情况:</p>
+<ol type="a">
+<li>这 <span class="math inline">\(k\)</span> 次缺页互不相同, 且都不是
+<span class="math inline">\(W_1\)</span>: 正好是 <span
+class="math inline">\(k + 1\)</span> 个不同的页面</li>
+<li><span class="math inline">\(k\)</span> 次缺页中有两次缺页 <span
+class="math inline">\(W_x, W_y\)</span> 的页面是相同的: lru 的性质可知,
+这两次缺页之间一定有 缓存大小 <span class="math inline">\(k\)</span>
+个不同 (且不是 <span class="math inline">\(W_x\)</span>) 的页面才能把
+<span class="math inline">\(W_x\)</span> 驱逐出缓存; 加起来 <span
+class="math inline">\(k + 1\)</span> 个不同的页面</li>
+<li><span class="math inline">\(k\)</span> 次缺页中有一次缺页 <span
+class="math inline">\(W_x\)</span> 的页面和 <span
+class="math inline">\(W_1\)</span> 相同: 和 b 类似 (这里就体现出 lru 和
+fifo 的区别: 如果是 fifo, 这里的 <span
+class="math inline">\(W_1\)</span> 有可能在 <span
+class="math inline">\(W_x\)</span> 之前被 fo 了,
+不能得出中间有几个不同页面的信息)</li>
+</ol>
+<p>所以根据 <span class="math inline">\(f\)</span> 的要求有 <span
+class="math inline">\(k + 1\)</span> 个不同的页面, 长度一定不小于 <span
+class="math inline">\(f^{-1}(k + 1)\)</span>,
+我们减掉扩展窗口扩出去的两个, 正好缺页率就是</p>
+<p><span class="math display">\[
+\alpha_f(k) = \frac{k - 1}{f^{-1}(k + 1) - 2}
+\]</span></p>
+<h4 id="section-2">3</h4>
+<p>根据 2 里的区别, 可以为 fifo 构造序列:</p>
+<p>设 <span class="math inline">\(f(x) = \frac{1}{2}x\)</span></p>
+<p>设置热点页 <code>0</code>, 每隔一步请求一次 <code>0</code>:
+<code>0, 1, 0, 2, 0, ... 0, k, 0</code></p>
+<p>其缺页率为 <span class="math inline">\(\frac{k + 1}{2k}\)</span></p>
+<p>我们还可以进一步证明, 对于任意的 <span
+class="math inline">\(f\)</span>, fifo 的最坏缺页率是 <span
+class="math inline">\(\frac{k}{f^{-1}(k + 1) - 1}\)</span>:</p>
+<p>TODO</p>
+</div>
+<p>其实就是把局部性描述了出来?</p>
+<p>或者感觉干脆是换了个题目啊</p>
+<h2 id="标准参数化">标准参数化?</h2>
+<blockquote>
+<p>将问题实例中的某个自然规模参数 (问题本身询问的目标解的大小/阈值)
+作为参数 <span class="math inline">\(k\)</span></p>
+</blockquote>
+<p>这个定义感觉有点模糊</p>
+<p>(感觉都这么多年了, 复杂性理论居然还和题面这种东西关联度这么高,
+还挺神奇的)</p>
+<h3 id="例-2-顶点覆盖">例 2: 顶点覆盖</h3>
+<p>两种形式, 可以在 p 的步骤下互相转换:</p>
+<ul>
+<li>求最小点覆盖</li>
+<li>判断是否存在大小不超过 <span class="math inline">\(k\)</span>
+的点覆盖</li>
+</ul>
+<p>显然如果 <span class="math inline">\(k = 2\)</span>, 我们可以 <span
+class="math inline">\(O(n^2m)\)</span> 求解</p>
+<p>对于每一个确定的 <span class="math inline">\(k\)</span> 我们也都可以
+<span class="math inline">\(O(2^k \cdot k \cdot n)\)</span> 求解</p>
+<h3 id="例-2.a-顶点着色">例 2.a: 顶点着色</h3>
+<blockquote>
+<p>对于参数 k, 如果有一个 k 的取值 <span
+class="math inline">\(k_x\)</span>, 问题是 NP hard 的,
+那么对于这个参数一定做不到 FPT</p>
+</blockquote>
+<p>判断能否用 k 种颜色给图着色, 使得没有一条边的两个顶点颜色相同</p>
+<p>选 k 着色的 k 为参数, 当 <span class="math inline">\(k \ge 3\)</span>
+时也还是 npc 的</p>
+<h3 id="例-2.b-分团问题">例 2.b: 分团问题</h3>
+<p>判断图里是否存在大小为 k 的团</p>
+<p><span class="math display">\[
+O(n^{O(k)})
+\]</span></p>
+<p>但是如果我们选择图的最大度数 <span
+class="math inline">\(\Delta\)</span> 作为参数, 就可以做到</p>
+<p><span class="math display">\[
+O(2^{\Delta} \cdot \Delta^2 \cdot n)
+\]</span></p>
+<h2 id="随机化">随机化</h2>
+<p>有一些问题的困难部分集中在一小部分, 或许我们可以给出不那么精确的算法,
+以较小的代价避免最困难的部分</p>
+<h3 id="颜色编码">颜色编码</h3>
+<ul>
+<li>给一个图, 寻找不重复最长路</li>
+<li>转换成判断是否存在长度为 <span class="math inline">\(k\)</span>
+的路径</li>
+</ul>
+<p>显然我们可以 <span class="math inline">\(n^k\)</span>
+的枚举路径上的每个节点是什么, 然后判断是否构成一条路径</p>
+<p><span class="math inline">\(k\)</span> 在 <span
+class="math inline">\(n\)</span> 的指数部分, 考虑如何优化</p>
+<p>颜色编码分为两步:</p>
+<ol type="1">
+<li>随机给图的所有节点着 <span class="math inline">\(k\)</span> 种颜色,
+对于长度为 <span class="math inline">\(k\)</span> 的路径, 被恰好着上
+<span class="math inline">\(k\)</span> 种颜色的概率是</li>
+</ol>
+<p><span class="math display">\[
+\frac{k!}{k^k} \ge \frac{\sqrt{2\pi k}}{e^k} \ge e^{-k}
+\]</span></p>
+<p>(stirling 逼近)</p>
+<ol start="2" type="1">
+<li>如果恰好被着上 <span class="math inline">\(k\)</span> 种颜色,
+我们就可以快速 DP 求解是否有长度为 <span
+class="math inline">\(k\)</span> 的路径:</li>
+</ol>
+<p><code>bool f[S][v]</code> 代表以 <code>v</code> 为终点, 着色情况为
+<code>S</code> 的路径是否存在</p>
+<p>转移很简单, 复杂度上限就是 <span class="math inline">\(O(2^k(n +
+m))\)</span></p>
+<p>如果我们随机 <span class="math inline">\(e^k\)</span> 次,
+无法恰好着色的概率是 <span class="math inline">\((1 - \frac{1}{e})^{e^k}
+\le \frac{1}{e}\)</span>; 总运行时间是 <span class="math inline">\(O(
+(2e)^k(n + m) )\)</span></p>
+<p>假阴性概率是 <span class="math inline">\(\frac{1}{e}\)</span>,
+而且不会假阳性</p>
 
     </div>
 
@@ -303,13 +573,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/42661.html" rel="prev" title="Linux 内存管理入门">
-                  <i class="fa fa-angle-left"></i> Linux 内存管理入门
+                <a href="/posts/7252.html" rel="prev" title="408 [WIP]">
+                  <i class="fa fa-angle-left"></i> 408 [WIP]
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/posts/20346.html" rel="next" title="C++ 内存序入门">
-                  C++ 内存序入门 <i class="fa fa-angle-right"></i>
+                <a href="/posts/20643.html" rel="next" title="cutlass 入门">
+                  cutlass 入门 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
